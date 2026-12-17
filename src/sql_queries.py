@@ -1,6 +1,6 @@
 '''Queries for getting data from the SQL database'''
 
-test_query = '''
+CATEGORY_LINETOTAL = '''
 SELECT
 	sod.SalesOrderID,
 	sod.OrderQty,
