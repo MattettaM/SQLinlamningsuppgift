@@ -1,7 +1,8 @@
 '''Code for connecting to the SQL database'''
 from getpass import getpass
 
-from sqlalchemy import URL, create_engine, text
+import pandas as pd
+from sqlalchemy import URL, Engine, create_engine, text
 
 
 def connect_to_database():
@@ -45,3 +46,8 @@ def connect_to_database():
         print("Ansluten till databasen", connection.execute(text("SELECT DB_NAME()")).scalar_one())
 
     return engine
+
+def query(sql_query: str, engine: Engine) -> pd.DataFrame:
+    '''Performs a sql query and returns a dataframe'''
+    with engine.connect() as connection:
+        return pd.read_sql(sql_query, connection)
