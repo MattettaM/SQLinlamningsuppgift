@@ -1,3 +1,4 @@
+test_query = '''
 SELECT
 	sod.SalesOrderID,
 	sod.OrderQty,
@@ -12,3 +13,4 @@ LEFT JOIN Production.ProductSubcategory ps
 ON p.ProductSubcategoryID = ps.ProductSubcategoryID
 LEFT JOIN Production.ProductCategory pc
 ON ps.ProductCategoryID = pc.ProductCategoryID
+'''
