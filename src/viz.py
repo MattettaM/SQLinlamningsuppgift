@@ -1,0 +1,20 @@
+'''Contains functions for displaying charts and graphs'''
+import matplotlib.pyplot as plt
+import pandas as pd
+
+
+def present_barchart(
+    x: pd.Series,
+    y: pd.Series,
+    title: str,
+    xlabel: str,
+    ylabel: str
+):
+    '''Presents a bar chart'''
+    _, ax = plt.subplots()
+    ax.bar(x, y)
+    ax.grid(True, axis='y', zorder=0)
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    plt.show()
