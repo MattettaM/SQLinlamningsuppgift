@@ -43,3 +43,5 @@ def connect_to_database():
 
     with engine.connect() as connection:
         print("Ansluten till databasen", connection.execute(text("SELECT DB_NAME()")).scalar_one())
+
+    return engine
