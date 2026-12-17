@@ -1,3 +1,5 @@
+'''Queries for getting data from the SQL database'''
+
 test_query = '''
 SELECT
 	sod.SalesOrderID,
