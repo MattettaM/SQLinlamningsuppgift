@@ -1,9 +1,10 @@
 SELECT
-	COALESCE(pc.Name, 'Saknar kategori') AS CategoryName,
+	COALESCE(pc.Name, 'Saknar kategori') AS ProductCategory,
+	COALESCE(SUM(sod.OrderQty), 0) AS UnitCount,
 	COALESCE(COUNT(DISTINCT sod.SalesOrderDetailID), 0) AS OrderCount,
 	COALESCE(SUM(sod.LineTotal), 0) AS LineTotal
 FROM Sales.SalesOrderDetail sod
-FULL JOIN Production.Product p
+LEFT JOIN Production.Product p
 ON sod.ProductID = p.ProductID
 LEFT JOIN Production.ProductSubcategory ps
 ON p.ProductSubcategoryID = ps.ProductSubcategoryID

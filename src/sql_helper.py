@@ -1,4 +1,4 @@
-'''Code for connecting to the SQL database'''
+'''Helper functions for SQL, connecting and performing queries'''
 from getpass import getpass
 
 import pandas as pd
