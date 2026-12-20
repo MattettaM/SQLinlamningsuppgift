@@ -19,3 +19,21 @@ def present_barchart(
     ax.set_ylabel(ylabel)
     plt.tight_layout()
     plt.show()
+
+def present_linegraph(
+    x: pd.Series,
+    y: pd.Series,
+    title: str,
+    xlabel: str,
+    ylabel: str
+):
+    '''Presents a line graph'''
+    _, ax = plt.subplots(figsize=[9,6])
+    ax.plot(x, y)
+    ax.set_title(title)
+    ax.set_xlabel(xlabel)
+    ax.set_ylabel(ylabel)
+    ax.grid()
+    plt.xticks(rotation=45, ha="right")
+    plt.tight_layout()
+    plt.show()
