@@ -8,7 +8,8 @@ def present_barchart(
     y: pd.Series,
     title: str,
     xlabel: str,
-    ylabel: str
+    ylabel: str,
+    xlabel_rot: float = 0.
 ):
     '''Presents a bar chart'''
     _, ax = plt.subplots()
@@ -17,6 +18,8 @@ def present_barchart(
     ax.set_title(title)
     ax.set_xlabel(xlabel)
     ax.set_ylabel(ylabel)
+    if xlabel_rot > 0.:
+        plt.xticks(rotation = xlabel_rot, ha="right")
     plt.tight_layout()
     plt.show()
 
