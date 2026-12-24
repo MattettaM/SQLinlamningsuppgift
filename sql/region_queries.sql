@@ -1,6 +1,8 @@
 SELECT
 	SUM(sod.LineTotal) LineTotal,
-	st.Name
+	COUNT(DISTINCT soh.CustomerID) CustomerCount,
+	SUM(sod.LineTotal) / COUNT(DISTINCT soh.CustomerID) LineTotalCustomerRatio,
+	st.Name RegionName
 FROM Sales.SalesOrderDetail sod
 LEFT JOIN Sales.SalesOrderHeader soh
 ON sod.SalesOrderID = soh.SalesOrderID
